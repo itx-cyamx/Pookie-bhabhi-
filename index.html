@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Pookie Bhabhi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffb6d9, #d9b3ff, #ffcce6);
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  border-radius: 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.88);
+  box-shadow: 0 10px 40px #b84d9366;
+  animation: appear 1.5s ease;
+}
+
+/* PHOTO */
+.photo-frame {
+  width: 185px;
+  height: 185px;
+  margin: 0 auto 22px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff3e91, #c77dff, #ffb6d9);
+  box-shadow: 0 0 25px #ff69b4;
+  animation: glow 2s infinite alternate;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+
+/* TEXT */
+h1 {
+  color: #ff3e91;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #a34bd1;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #68415e;
+  line-height: 1.8;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.heart {
+  font-size: 35px;
+  animation: beat 1s infinite;
+  margin-bottom: 12px;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(45deg, #ff4f9a, #c77dff);
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #ff69b477;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* SURPRISE */
+#surprise {
+  display: none;
+  margin-top: 22px;
+  padding: 15px;
+  background: #ffe3f1;
+  border-radius: 18px;
+  color: #e52c85;
+  line-height: 1.8;
+  animation: appear 1s ease;
+}
+
+/* FLOATING EMOJIS */
+.floating {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  font-size: 25px;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px #ff69b4; }
+  to { box-shadow: 0 0 35px #c77dff; }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- Bhabhi Photo -->
+  <div class="photo-frame">
+    <img src="bhabhi.jpg" alt="My Pookie Bhabhi">
+  </div>
+
+  <div class="heart">💗</div>
+
+  <h1>Happy Birthday!</h1>
+
+  <h2>My Pookie Bhabhi 🎀</h2>
+
+  <p>
+    Wishing the sweetest bhabhi a day
+    filled with happiness, laughter
+    and endless beautiful moments. 🥹❤️
+  </p>
+
+  <p>
+    You are not just a bhabhi,
+    you are a beautiful part of our family.
+    Always keep smiling and shining! ✨
+  </p>
+
+  <p>May all your dreams come true! 🌸</p>
+
+  <button onclick="showSurprise()">
+    Open Your Surprise 🎁
+  </button>
+
+  <div id="surprise">
+    <h2>Love You Pookie Bhabhi! 💖</h2>
+    You deserve all the happiness in the world.
+    Keep smiling, keep shining and stay blessed! 🥹
+
+    <div style="font-size:35px; margin-top:10px;">
+      🎂 💗 🎀
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  createCelebration();
+}
+
+const emojis = ["💗", "💕", "🎀", "✨", "🌸", "🎈"];
+
+function createCelebration() {
+  for (let i = 0; i < 35; i++) {
+    setTimeout(() => {
+      const item = document.createElement("div");
+
+      item.className = "floating";
+      item.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+      document.body.appendChild(item);
+
+      setTimeout(() => item.remove(), 8000);
+    }, i * 100);
+  }
+}
+
+// Continuous floating hearts
+setInterval(() => {
+  const item = document.createElement("div");
+
+  item.className = "floating";
+  item.innerHTML = "💗";
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.animationDuration = "7s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 8000);
+}, 800);
+
+</script>
+
+</body>
+</html>
